@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<!-- Liga de la clase -->
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.googleusercontent.com; connect-src 'self' https://*.googleapis.com https://*.firebaseapp.com https://www.gstatic.com wss://*.firebaseio.com; frame-src https://*.firebaseapp.com https://accounts.google.com https://apis.google.com; media-src 'self' blob: data:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#15803d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Liga de primaria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f3,#0c1410);--card:light-dark(#fff,#15201a);--ink:light-dark(#12201a,#e8efe9);--mut:light-dark(#5b6b62,#97a89e);--line:light-dark(#dfe5e0,#26342c);--pitch:#0f5a3a;--pitch2:#11663f;--acc:#ffd23f;--ucl:#16a34a;--uel:#2563eb;--uecl:#f97316;--rel:#d92d2d;--soft:light-dark(#eef2ee,#1b2a22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Barlow Condensed",Barlow,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.hc-fa{background:#fde2e2}.hc-am{background:#fef3c7}
+td.wsum{text-align:center}
+.wsb{min-width:34px;padding:4px 8px;border-radius:8px;border:1px solid #e5b3b3;background:#fff;font-weight:800;color:#b91c1c;cursor:pointer;font-size:14px;line-height:1.1}
+.wsb small{display:block;font-size:9px;font-weight:700}
+.wsb.ex{border-color:#86efac;color:#15803d}
+.wsb.nr{background:#fef3c7;border-color:#f59e0b;color:#92400e}
+.wsb.z{border-style:dashed;border-color:var(--line);background:transparent;color:var(--mut);font-weight:700}
+#wpk{position:fixed;inset:0;background:#0009;display:none;place-items:center;padding:16px;z-index:9}#wpk.open{display:grid}#wpk>div{background:var(--card);color:var(--ink);border-radius:16px;padding:20px;max-width:380px;width:100%}#wpk h3{margin:0 0 4px;font-size:22px}
+.wpr{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}.wpr:last-child{border-bottom:0}.wpr b{flex:1;font-weight:600}.wpr .cnt2{display:inline-flex;align-items:center;gap:6px}.wpr .cnt2 button{width:44px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;font-size:20px;font-weight:700}.wpr .cnt2 span{min-width:24px;text-align:center;font:800 20px/1 "Barlow Condensed"}.wpr .na{color:var(--mut);font-size:14px}
+.wsb.sp{background:#dc2626;color:#fff;border-color:#dc2626}
+.lvpr{display:block;font-size:12px;font-weight:700;color:light-dark(#92400e,#fcd34d)}
+.fld.prz{grid-template-columns:1fr;gap:4px}
+.wklbl{min-width:120px;text-align:center;font-weight:700;font-size:16px;padding:0 4px;white-space:nowrap}
+#fbLogin{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:repeating-linear-gradient(90deg,#15803d 0 80px,#16a34a 80px 160px)}
+#fbLogin .lbox{background:var(--card);color:var(--ink);border-radius:22px;padding:28px 26px;max-width:420px;width:100%;text-align:center;box-shadow:0 20px 60px #0006}
+#fbLogin img{width:120px;height:120px;border-radius:26px}
+#fbLogin h1{margin:10px 0 4px;font-size:40px}
+#fbLogin p{margin:6px 0 16px;color:var(--mut)}
+#fbLogin .btn{width:100%;justify-content:center;min-height:52px;font-size:18px}
+#fbAcc .pr{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+#fbAcc .pr span{flex:1;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<div id="fbLogin"><div class="lbox"><img src="icons/icon-192.png" alt=""><h1>Liga de primaria</h1><p>Acceso solo para el profesorado con cuenta de Google @pm.csfa.es</p>
+<button class="btn pri" id="fbIn">Entrar con Google</button><button class="btn" id="fbOut" hidden style="margin-top:8px">Salir y probar con otra cuenta</button><p id="fbMsg" role="status" style="margin:12px 0 0"></p></div></div>
+
+<style>
+header{position:relative;overflow:hidden;background:radial-gradient(ellipse 60% 90% at 85% -10%,#ffffff38,transparent 60%),radial-gradient(ellipse 50% 80% at 10% -20%,#ffe6662a,transparent 60%),repeating-linear-gradient(90deg,var(--s1) 0 70px,var(--s2) 70px 140px);color:#fff;padding:26px 0 0;--s1:#0d5535;--s2:#127044;transition:background-color .3s}
+header{--cc:#ffd23f}header[data-c="4"]{--cc:#93c5fd}header[data-c="5"]{--cc:#fda4af}header[data-c="6"]{--cc:#d8b4fe}
+header h1{color:var(--cc)}
+.ttl{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px}.ttl .sndb{margin:0}
+header::before{content:"";position:absolute;right:-90px;top:50%;width:340px;height:340px;margin-top:-170px;border:3px solid #ffffff26;border-radius:50%}
+header::after{content:"";position:absolute;right:-90px;top:0;bottom:0;width:3px;margin-right:170px;background:#ffffff26}
+header .wrap{position:relative;z-index:1}
+header h1{text-shadow:0 3px 0 #0004}
+header h1{margin:0;font-size:clamp(40px,7vw,64px);line-height:1;font-weight:800;letter-spacing:.5px}
+.sub{color:#cfe8da;font-size:15px;margin:4px 0 16px}
+.cls{display:inline-flex;gap:4px;background:#0006;padding:4px;border-radius:14px;margin-bottom:14px}
+.cls button{min-width:56px;min-height:44px;border:0;border-radius:10px;background:transparent;color:#fff;font-family:"Barlow Condensed";font-weight:800;font-size:22px}
+.cls button[aria-pressed=true]{background:var(--cc,var(--acc));color:#1a1a1a}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}nav button{flex:none}
+@media(max-width:600px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.sndb{margin:0 0 12px}}
+.sndb{margin-left:10px;vertical-align:top;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid #ffffff55;background:#0003;color:#fff;font-weight:600}
+.sndb[aria-pressed=false]{opacity:.7}
+i.yc,i.rc{display:inline-block;width:11px;height:15px;border-radius:2px;vertical-align:-2px;margin-right:4px;box-shadow:0 0 0 1px #0002}
+i.yc{background:#facc15}i.rc{background:#dc2626}
+.susp{display:inline-flex;align-items:center;gap:2px;background:#fee2e2;color:#991b1b;border-radius:8px;padding:2px 8px;font-size:13px;font-weight:700;margin-left:8px;white-space:nowrap}
+#casiPatio{background:light-dark(#fef9c3,#33300c);border-color:light-dark(#fde047,#713f12)}.near{display:inline-flex;align-items:center;gap:2px;background:#fef3c7;color:#92400e;border-radius:8px;padding:2px 8px;font-size:12px;font-weight:700;margin-left:8px;white-space:nowrap}
+.nb{display:block;margin:4px auto 0;width:34px;min-height:28px;height:28px;padding:0;border-radius:8px;border:1px dashed var(--line);background:transparent;font-size:15px;vertical-align:middle}.nb.on{border-style:solid;border-color:#a16207;background:light-dark(#fef9c3,#33300c)}
+.pnote{width:100%;margin:2px 0 6px;min-height:40px!important;font-size:15px!important}
+#sinPatio{background:light-dark(#fee2e2,#3b1414);border-color:light-dark(#fca5a5,#7f1d1d)}
+.step.card.on{border-color:#eab308}.step.card.on span{color:light-dark(#854d0e,#facc15)}
+nav button{background:transparent;border:0;color:#d7eee1;padding:12px 18px;min-height:44px;font-family:"Barlow Condensed";font-weight:700;font-size:19px;border-radius:10px 10px 0 0}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+.note{font-size:13px;color:var(--mut);margin:12px 0 0}
+.banner{background:light-dark(#fff6d6,#3a3214);border:1px solid light-dark(#f1d77a,#6b5a1f);border-radius:12px;padding:10px 14px;margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px}
+.banner[hidden]{display:none}
+.btn{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600}
+.seg{display:inline-flex;gap:0}.seg .btn{border-radius:0}.seg .btn:first-child{border-radius:10px 0 0 10px}.seg .btn:last-child{border-radius:0 10px 10px 0;margin-left:-1px}.seg .btn[aria-pressed=true]{background:var(--pitch);border-color:var(--pitch);color:#fff}
+.btn.pri{background:var(--pitch);border-color:var(--pitch);color:#fff}
+.btn.dan{color:var(--rel);border-color:color-mix(in srgb,var(--rel) 40%,transparent)}
+</style>
+<header>
+  <div class="wrap">
+    <div class="ttl"><h1 id="title">Liga de 6º</h1><button id="openHelp" class="sndb">¿Cómo funciona?</button><button id="openPan" class="sndb">Pantalla de clase</button><button id="snd" class="sndb" aria-pressed="true">Sonido: sí</button></div>
+    <p class="sub" id="subtitle">Cada categoría suma o resta. Los extras suman, las faltas de respeto restan. <span class="tcRule">2 amarillas en un día o 5 en una semana: sin patio</span>.</p>
+    <div class="cls" role="group" aria-label="Clase">
+      <button data-c="3">3º</button><button data-c="4">4º</button><button data-c="5">5º</button><button data-c="6">6º</button>
+    </div>
+    <nav role="tablist">
+      <button role="tab" id="t-reg" aria-selected="false">Registrar día</button>
+      <button role="tab" id="t-tabla" aria-selected="false">Clasificación general</button>
+      <button role="tab" id="t-mes" aria-selected="false">Clasificación del mes</button>
+      <button role="tab" id="t-tro" aria-selected="false">Trofeos</button>
+      <button role="tab" id="t-evo" aria-selected="false">Evolución</button>
+      <button role="tab" id="t-aj" aria-selected="false">Ajustes</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+<div class="banner" id="status" hidden></div>
+<div class="banner" id="sample" hidden>
+  <span>Esta clase tiene alumnos de prueba con nombres inventados.</span>
+  <button class="btn" id="startReal">Borrar datos de prueba</button>
+</div>
+
+<style>
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:18px 0 12px}
+.bar h2{margin:0;font-size:28px;flex:1 1 auto}
+select,input[type=text],input[type=number],input[type=date]{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden}
+th,td{padding:9px 8px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:13px;color:light-dark(#334155,#cbd5e1);font-weight:700;background:var(--soft)}
+th.hc-al{background:light-dark(#e2e8f0,#1e293b)}th.hc0{background:light-dark(#e0f2fe,#0c2a3d)}th.hc1{background:light-dark(#dcfce7,#0f2e1c)}th.hc2{background:light-dark(#ede9fe,#25193f)}th.hc3{background:light-dark(#fef3c7,#33280c)}th.hc4{background:light-dark(#fce7f3,#3a1428)}
+th.hc-fa{background:light-dark(#fee2e2,#3b1414)}th.hc-ex{background:light-dark(#d1fae5,#0d2e22)}th.hc-am{background:light-dark(#fef9c3,#33300c)}th.hc-di,th.hc-pt{background:light-dark(#e0e7ff,#1c2140)}th.hc-ob{background:light-dark(#ffedd5,#3a240c)}
+td.nm,th.nm{text-align:left}
+td.nm{font-weight:600}
+td.pos{position:relative;font-family:"Barlow Condensed";font-weight:700;font-size:18px;width:52px}
+td.pos::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--z,transparent)}
+tr.ucl{--z:var(--ucl)}tr.uel{--z:var(--uel)}tr.uecl{--z:var(--uecl)}tr.rel{--z:var(--rel)}
+td.pts{font-family:"Barlow Condensed";font-weight:800;font-size:21px}
+.mv{font-size:12px;margin-left:2px}.up{color:#16a34a}.dn{color:var(--rel)}
+.neg{color:var(--rel)}
+.form{display:inline-flex;gap:3px}
+.form{gap:4px!important}.form i{width:22px;height:22px;border-radius:50%;font-style:normal;font-size:13px;font-weight:900;color:#fff;display:grid;place-items:center;position:relative}
+.form i.last::after{content:"";position:absolute;left:2px;right:2px;bottom:-6px;height:3px;border-radius:2px;background:var(--mut)}
+.form .w{background:#16a34a}.form .d{background:#9aa5a0}.form .l{background:var(--rel)}
+.zones{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin:12px 0 28px;color:var(--mut)}
+.zones span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.av{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:hsl(var(--h) 70% 45%);color:#fff;font:700 13px/1 Barlow;margin-right:8px;flex:none;vertical-align:middle;box-shadow:0 0 0 2px #fff8}
+tr.ucl td{background:color-mix(in srgb,var(--ucl) 8%,var(--card))}tr.uel td{background:color-mix(in srgb,var(--uel) 9%,var(--card))}tr.uecl td{background:color-mix(in srgb,var(--uecl) 9%,var(--card))}tr.rel td{background:color-mix(in srgb,var(--rel) 8%,var(--card))}
+table{box-shadow:0 6px 24px #0b3d2e1a}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end;margin:6px 0 18px}
+.pd{border-radius:18px;padding:16px 10px 14px;text-align:center;color:#fff;position:relative;box-shadow:0 8px 22px #0003}
+.pd .av{width:62px;height:62px;font-size:24px;margin:0 auto 8px;display:grid;box-shadow:0 0 0 4px #fffa}
+.pd .nmb{font:800 clamp(18px,3vw,24px)/1.1 "Barlow Condensed";overflow-wrap:anywhere}
+.pd .pt{font:800 clamp(30px,5vw,44px)/1 "Barlow Condensed";margin-top:6px}
+.pd .pl{position:absolute;top:8px;left:10px;font:800 20px/1 "Barlow Condensed";opacity:.85}
+.pd.g1{background:linear-gradient(160deg,#f5c518,#d49b00);color:#2b1f00;min-height:210px}
+.pd.g2{background:linear-gradient(160deg,#c9d1d9,#8e99a4);color:#1c232b;min-height:180px}
+.pd.g3{background:linear-gradient(160deg,#d98b4e,#a85a22);min-height:160px}
+.lvls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin:0 0 14px}
+.lv{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:center}
+.lv .ic{font-size:26px;line-height:1}.lv b{display:block;font:800 18px/1.1 "Barlow Condensed"}.lv span{font-size:13px;color:var(--mut)}
+.lv.top{background:light-dark(#fff7d1,#3a3214);border-color:#eab308}
+.obj{display:flex;align-items:center;gap:8px;min-width:170px}
+.obj .ic{font-size:20px;width:24px;text-align:center}
+.bar2{flex:1;height:9px;border-radius:5px;background:var(--soft);overflow:hidden}.bar2 i{display:block;height:100%;background:var(--pitch);border-radius:5px}
+.obj small{font-size:12px;color:var(--mut);white-space:nowrap}
+.bt3{display:inline-flex;gap:4px}
+.bt3 button{min-width:46px;height:44px;padding:0 8px;border-radius:10px;border:2px solid var(--line);background:var(--card);font:800 16px/1 "Barlow Condensed";color:var(--mut)}
+.bt3 button.y{color:#15803d;border-color:color-mix(in srgb,#15803d 45%,var(--line))}.bt3 button.n{color:#dc2626;border-color:color-mix(in srgb,#dc2626 45%,var(--line))}
+.bt3 button.y[aria-pressed=true]{background:#15803d;border-color:#15803d;color:#fff}
+.bt3 button.n[aria-pressed=true]{background:#dc2626;border-color:#dc2626;color:#fff}
+.bt3 button.j[aria-pressed=true]{background:#6b7280;border-color:#6b7280;color:#fff}
+.bt3 button:disabled{opacity:.25;cursor:not-allowed}
+.legend{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:14px 0 28px}
+.legend h3{margin:0 0 6px;font-size:20px}
+.lg-row{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-size:14px;color:var(--mut);padding:5px 0;border-top:1px solid var(--line)}
+.lg-row>b{color:var(--ink);min-width:80px}
+.lg-row .form i{display:inline-grid;width:20px;height:20px;vertical-align:-4px}
+.zn::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.reglg{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:14px;color:var(--mut)}
+.reglg .bt3 button{min-width:38px;height:30px;font-size:14px;pointer-events:none}
+.festadd{display:grid;gap:8px;margin-top:8px;padding:10px;border:1px dashed var(--line);border-radius:12px}.festadd label{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px}
+.fi{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}.fi button{width:40px;min-height:40px;border-radius:10px;border:1px solid var(--line);background:transparent}
+.tri{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 8px;align-items:center;margin-bottom:12px}.tri b{grid-column:1/-1}.tri.hd{margin-bottom:2px}
+.tri input{min-width:0;width:100%}
+.evgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-bottom:16px}
+.ev{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.ev h4{margin:0 0 6px;font-size:15px;color:var(--mut);font-weight:600}
+.ev .big{font:800 44px/1 "Barlow Condensed"}
+.ev .sub{font-size:13px;color:var(--mut);margin-top:6px}
+.pbar{height:10px;border-radius:6px;background:var(--soft);overflow:hidden;margin-top:8px;position:relative}
+.pbar i{display:block;height:100%;border-radius:6px}
+.pbar b{position:absolute;top:-3px;width:3px;height:16px;background:var(--ink);border-radius:2px}
+.stack{display:flex;height:26px;border-radius:8px;overflow:hidden;margin-top:8px;font:700 13px/26px Barlow;color:#fff;text-align:center}
+.stack span{min-width:0;overflow:hidden;white-space:nowrap}
+.chart{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:16px}
+.chart h4{margin:0 0 4px;font-size:18px}.chart .lgd{font-size:13px;color:var(--mut);display:flex;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.chart .lgd i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:4px;margin-right:6px}
+.chart svg{width:100%;height:auto;display:block}
+td.pc{font-weight:700;border-radius:0}
+.evcls tr[data-evo]{cursor:pointer}.evcls tr[data-evo]:hover td{filter:brightness(.97)}
+.trend{font-weight:800}.trend.up{color:#16a34a}.trend.dn{color:#dc2626}.trend.eq{color:var(--mut)}
+.empty{padding:28px;text-align:center;color:var(--mut);background:var(--card);border-radius:14px}
+</style>
+<section id="v-mes">
+  <div class="bar">
+    <h2 id="leaderM">Clasificación del mes</h2>
+    <button class="btn" id="prevM" aria-label="Mes anterior">◀</button>
+    <select id="month" aria-label="Mes"></select>
+    <button class="btn" id="nextM" aria-label="Mes siguiente">▶</button>
+    <button class="btn" data-copy="month">Copiar para Excel</button>
+  </div>
+  <div class="lvls" id="lvls"></div>
+  <div class="scroll" id="tableM"></div>
+</section>
+<section id="v-tabla" hidden>
+  <div class="bar">
+    <h2 id="leader">Clasificación general</h2>
+    <span class="note" style="margin:0">Toca un nombre para ver su ficha</span>
+    <select id="genPer" aria-label="Periodo"></select>
+    <button class="btn" data-copy="gen">Copiar para Excel</button>
+  </div>
+  <div class="scroll" id="tableWrap"></div>
+</section>
+<section id="v-evo" hidden>
+  <div class="bar">
+    <h2 id="evoTitle">Evolución</h2>
+    <select id="evoStu" aria-label="Alumno"></select>
+    <select id="evoPer" aria-label="Periodo"></select>
+  </div>
+  <div id="evoBody"></div>
+</section>
+<section id="v-zones">
+  <div class="legend">
+    <h3>Leyenda</h3>
+    <div class="lg-row"><b>Zonas</b>
+      <span class="zn" style="--c:var(--ucl)">1.º–4.º Champions League</span>
+      <span class="zn" style="--c:var(--uel)">5.º–6.º Europa League</span>
+      <span class="zn" style="--c:var(--uecl)">7.º Conference League</span>
+      <span class="zn" style="--c:var(--rel)">3 últimos Descenso</span></div>
+    <div class="lg-row" id="lgPrem"></div>
+    <div class="lg-row"><b>Últimos 5</b>
+      <span><span class="form"><i class="w">✓</i></span> día en positivo</span>
+      <span><span class="form"><i class="d">–</i></span> día en 0</span>
+      <span><span class="form"><i class="l">✕</i></span> día en negativo</span>
+      <span>la raya marca el más reciente</span></div>
+    <div class="lg-row"><b>Otros</b>
+      <span><span class="mv up">▲2</span> sube 2 puestos</span>
+      <span><span class="mv dn">▼1</span> baja 1 puesto</span>
+      <span><span class="yn">−2</span> veces que ha tenido No</span>
+      <span><i class="yc"></i> amarillas</span>
+      <span><i class="rc"></i> <span class="tcLeg">sin patio (2 amarillas en un día o 5 en la semana)</span></span>
+      <span>PJ: días registrados (sin contar los días ausente)</span>
+      <span><span class="awt">De viaje</span> fuera temporalmente: no ocupa puesto mientras no está</span></div>
+  </div>
+</section>
+
+<style>
+.day{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:18px 0 6px}
+.day h2{margin:0 8px 0 0;font-size:28px}
+.bulk{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}
+.steps{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:14px;color:var(--mut);margin:12px 0}
+.steps b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--pitch);color:#fff;font-size:12px;margin-right:-8px}
+.pick{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 12px}
+.pick button{min-height:52px;padding:6px 16px;border-radius:14px;border:2px solid var(--line);background:var(--card);font:700 19px/1.1 "Barlow Condensed";display:flex;flex-direction:column;align-items:flex-start}
+.pick button small{font:500 12px Barlow;color:var(--mut)}
+.pick button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.pick button[aria-selected=true] small{color:inherit;opacity:.75}
+.pick button.yel[aria-selected=true]{background:#facc15;border-color:#eab308;color:#3a2c00}
+.pick button.fal[aria-selected=true]{background:var(--rel);border-color:var(--rel);color:#fff}
+.pick button:disabled{opacity:.35;cursor:not-allowed}
+.reg table{box-shadow:0 6px 24px #0b3d2e1a}
+.reg th{padding:8px 6px;vertical-align:bottom}
+.ln{display:inline-block;min-width:26px;margin-right:6px;font:800 15px/1 "Barlow Condensed";color:var(--mut);text-align:right}
+.reg th .all{display:block;margin:6px auto 0;min-height:36px;padding:0 10px;border-radius:8px;border:1px solid var(--pitch);background:transparent;color:var(--pitch);font:700 12px Barlow;white-space:nowrap}
+:root[data-theme=dark] .reg th .all{color:#6ee7a8;border-color:#6ee7a8}
+.reg th.off{opacity:.4}
+.reg td{padding:5px 5px;text-align:center;background:var(--rowbg,var(--card))}
+.reg tr[data-id]{--rowbg:light-dark(#eef5ff,#14213a)}
+.reg tr[data-id]:nth-child(even){--rowbg:light-dark(#eefaf1,#13291c)}
+.reg td.nm{position:sticky;left:0;z-index:1;min-width:140px;text-align:left}
+.cell{width:64px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--card);font:800 17px/1 "Barlow Condensed";color:var(--mut)}
+.cell.y{background:#15803d;border-color:#15803d;color:#fff}.cell.n{background:#dc2626;border-color:#dc2626;color:#fff}.cell.j{background:#6b7280;border-color:#6b7280;color:#fff}
+.cell:disabled{opacity:.25;cursor:not-allowed}
+.cnt2{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card)}
+.cnt2 button{width:28px;height:32px;border:0;background:transparent;font-size:16px;font-weight:800}
+.cnt2 button[data-f="-1"],.cnt2 button[data-t="-1"]{font-size:13px;color:var(--mut);opacity:.6}
+.cnt2 button[data-f="-1"]:hover,.cnt2 button[data-t="-1"]:hover{opacity:1}
+.cnt2 span{min-width:20px;text-align:center;font:800 16px/1 "Barlow Condensed"}
+.cnt2.on{border-color:var(--rel)}.cnt2.on span{color:var(--rel)}
+.cnt2.grn.on{border-color:#16a34a;background:light-dark(#dcfce7,#14301f)}.cnt2.grn.on span{color:#15803d}
+.cnt2.yel.on{border-color:#eab308;background:#fef9c3}.cnt2.yel.on span{color:#854d0e}
+.reg tr.spr td{background:color-mix(in srgb,#dc2626 10%,var(--card))}
+.absb{min-width:84px;height:36px;border-radius:18px;border:1.5px dashed light-dark(#cbd5e1,#475569);background:transparent;font:600 13px Barlow;color:var(--mut)}
+.absb:hover{border-style:solid;color:var(--ink)}
+.absb[aria-pressed=true]{background:#64748b;border-color:#64748b;color:#fff}
+.reg tr.abs td{background:light-dark(#eceef1,#22262c)!important}.reg tr.abs td:not(:nth-child(2)):not(.nm){opacity:.45}.reg tr.abs td.nm{color:var(--mut);text-decoration:line-through}
+.awb{width:44px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;font-size:18px}
+.awb.on{background:#64748b;border-color:#64748b;color:#fff}
+.awinfo{margin:-2px 0 8px 32px;font-size:13px;color:var(--mut);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.awed{margin:0 0 10px 32px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--soft);display:grid;gap:8px;font-size:14px}
+.awed label{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.awed input[type=date],.awed input[type=text]{min-height:40px}
+.awt{display:inline-block;background:#64748b;color:#fff;border-radius:8px;padding:2px 8px;font:600 12px Barlow;white-space:nowrap}
+tr.awayrow td{background:light-dark(#eceef1,#22262c)!important;color:var(--mut)}
+.offday{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;background:light-dark(#e0f2fe,#0c2a3d);border:1px solid light-dark(#7dd3fc,#0369a1);border-radius:14px;padding:16px;margin:10px 0 28px;font-size:15px}
+.offday b{font-size:20px}
+.offform{display:grid;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 14px;font-size:15px}
+.offform label{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.wk{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:18px 0 28px}
+.wkmini{margin:8px 0 4px}
+.wkdet>summary{cursor:pointer;font-weight:700;min-height:40px;display:inline-flex;align-items:center;gap:8px;padding:4px 14px;border:1px solid var(--line);border-radius:12px;list-style:none}.wkdet>summary::-webkit-details-marker{display:none}.wkdet>summary::before{content:"▸";transition:transform .15s}.wkdet[open]>summary::before{transform:rotate(90deg)}.wkdet .scroll{margin-top:6px}
+.wkhd{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:8px}.wkhd b{font:800 22px/1.1 "Barlow Condensed"}
+.wkprize{background:light-dark(#dcfce7,#0f2e1c);border:1px solid light-dark(#86efac,#166534);border-radius:12px;padding:8px 12px;margin-bottom:10px;font-size:15px}
+.wkt td,.wkt th{padding:6px 8px}.wkt [data-goday]{cursor:pointer}.wkt td.sel{background:light-dark(#ecfdf5,#10261a)}.wkt th.sel{background:var(--pitch);color:#fff}
+.wkt b.pos{color:#15803d}.wkna{color:var(--mut);font-size:13px}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin:0}.pillrow{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 8px}#wkTog{min-height:52px;padding:6px 14px;border-radius:14px;border:2px solid #f59e0b;background:light-dark(#fffbeb,#2a2210);color:var(--ink);font:700 17px/1.1 "Barlow Condensed";display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer}#wkTog small{font:500 12px Barlow;color:var(--mut)}#wkTog[aria-expanded=true]{background:#f59e0b;color:#3a2600}#wkTog[aria-expanded=true] small{color:#3a2600cc}
+.pills button{min-height:52px;min-width:88px;padding:6px 12px;border-radius:14px;border:2px solid var(--line);background:var(--card);font:700 17px/1.1 "Barlow Condensed";display:flex;flex-direction:column;align-items:center}
+.pills button small{font:500 12px Barlow;color:var(--mut)}
+.pills button[aria-pressed=true]{background:var(--pitch);border-color:var(--pitch);color:#fff}.pills button[aria-pressed=true] small{color:#ffffffcc}
+.pills button.done:not([aria-pressed=true]){border-color:#86efac}.pills button.offd{opacity:.6}
+.wgrid th,.wgrid td{padding:3px 1.5px;text-align:center}
+.wgrid td.nm{white-space:nowrap}
+.wgrid th.wend{padding:4px 6px;line-height:1.15;vertical-align:middle}.wgrid th.wtot{min-width:64px}.wgrid td.wsum{padding:3px 6px}.wgrid td.pts{min-width:64px;padding:3px 8px}
+.wkleg{display:flex;flex-wrap:wrap;gap:4px 12px}.wkleg b{font-weight:800;color:var(--ink)}
+.wgrid th.wgday{border-left:2px solid var(--line)}.wgrid .dstart{border-left:2px solid var(--line)}
+.wgd{border:0;background:transparent;font:800 15px "Barlow Condensed";color:var(--ink);text-decoration:underline;cursor:pointer;min-height:30px}
+.wgrid th .all{margin:2px auto 0;min-height:28px;font-size:11px;padding:0 6px}
+.wgsub{font-size:11px!important;font-weight:700}
+.wc{width:32px;height:34px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);font:800 14px "Barlow Condensed";color:var(--mut)}
+.wc.y{background:#15803d;border-color:#15803d;color:#fff}.wc.n{background:#dc2626;border-color:#dc2626;color:#fff}.wc.j{background:#6b7280;border-color:#6b7280;color:#fff}
+.wgab{color:var(--mut);font-size:12px;background:light-dark(#eceef1,#22262c)!important}.wgoff{color:var(--mut);background:light-dark(#e0f2fe,#0c2a3d)!important}
+.wab{width:24px;height:34px;border-radius:8px;border:1.5px dashed light-dark(#cbd5e1,#475569);background:transparent;font:700 12px Barlow;color:var(--mut)}
+.wab[aria-pressed=true]{background:#64748b;border:1.5px solid #64748b;color:#fff}.wgaw{color:var(--mut)}
+.wgfl{display:block;font-size:10px;color:var(--rel);font-weight:700;line-height:1.1}
+.reg td.dp{font:800 20px/1 "Barlow Condensed"}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:28px}
+.tile{position:relative;min-height:96px;border-radius:16px;border:2px solid var(--line);background:var(--card);padding:10px 10px 8px;text-align:left;display:flex;flex-direction:column;gap:6px;transition:transform .08s}
+.tile:active{transform:scale(.96)}
+.tile .top{display:flex;align-items:center;min-width:0}.tile .top span{font-weight:700;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tile .st2{font:800 18px/1 "Barlow Condensed";margin-top:auto}
+.tile .dp2{position:absolute;right:8px;top:8px;font:800 15px/1 "Barlow Condensed";color:var(--mut)}
+.tile.y{background:#15803d;border-color:#15803d;color:#fff}.tile.n{background:#dc2626;border-color:#dc2626;color:#fff}.tile.j{background:#6b7280;border-color:#6b7280;color:#fff}
+.tile.y .dp2,.tile.n .dp2,.tile.j .dp2{color:#fffc}
+.tile.cnt{background:color-mix(in srgb,var(--rel) 14%,var(--card));border-color:var(--rel)}.tile.cnty{background:#fef08a;border-color:#eab308;color:#3a2c00}
+.tile.sp{box-shadow:0 0 0 3px #dc2626}
+.tile .minus{position:absolute;right:6px;bottom:6px;width:36px;height:36px;border-radius:10px;border:0;background:#0002;font-weight:800}
+.tile.off{opacity:.45}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.row .who{font-weight:700;font-size:17px;display:flex;justify-content:space-between;gap:8px}
+.row .dp{font-family:"Barlow Condensed";font-weight:800;font-size:20px}
+.ctl{display:flex;gap:6px;flex-wrap:wrap;grid-column:1/-1}
+.seg{display:inline-flex;align-items:center;border:2px solid var(--line);border-radius:22px;overflow:hidden}
+.seg b{padding:0 10px;font-size:14px;font-weight:600;color:var(--mut)}
+.seg button{min-height:44px;min-width:44px;padding:0 10px;border:0;border-left:1px solid var(--line);background:transparent;font-weight:700}
+.seg button[aria-pressed=true].y{background:var(--pitch);color:#fff}
+.seg button[aria-pressed=true].n{background:var(--rel);color:#fff}
+.seg button[aria-pressed=true].j{background:#6b7280;color:#fff}
+.seg.off{opacity:.4}.seg.off button{cursor:not-allowed}
+.yn{font-size:13px;color:var(--rel);margin-left:3px}
+.step{display:inline-flex;align-items:center;border:2px solid var(--line);border-radius:22px;overflow:hidden}
+.step button{width:44px;min-height:44px;border:0;background:transparent;font-size:20px;font-weight:700}
+.step span{min-width:110px;text-align:center;font-weight:600;font-size:15px}
+.step.on{border-color:var(--rel)}.step.on span{color:var(--rel)}
+@media(min-width:760px){.row{grid-template-columns:200px minmax(0,1fr) 60px}.ctl{grid-column:auto}.row .who{display:block}.row .dp{text-align:right}}
+td.dp{font-size:30px;min-width:62px;text-align:center;padding-left:4px;padding-right:4px}td.dp.neg{color:#dc2626}th.dph{line-height:1.15;min-width:62px}
+</style>
+<section id="v-reg" hidden>
+  <div class="day">
+    <h2 id="dayTitle">Hoy</h2>
+    <button class="btn" id="prevDay" aria-label="Día anterior">◀</button>
+    <span class="wklbl" id="wkLbl" hidden></span>
+    <input type="date" id="date">
+    <button class="btn" id="nextDay" aria-label="Día siguiente">▶</button>
+    <button class="btn" id="today">Hoy</button>
+  </div>
+  <div class="pillrow"><div class="pills" id="dayPills" hidden></div><button id="wkTog" aria-expanded="false" aria-controls="weekBox">📊 Recuento<small>de la semana</small></button></div>
+  <div id="weekBox"></div>
+  <p class="note" id="dayNote"></p>
+  <div class="banner" id="sinPatio" hidden></div>
+  <div class="banner" id="casiPatio" hidden></div>
+  <div class="bulk"><span class="reglg" id="legend"><b style="color:var(--ink)">Leyenda:</b>
+      <span class="wkleg" id="wkLeg" hidden></span>
+      <span><span class="bt3"><button class="j" aria-pressed="true" tabindex="-1">J</button></span> justificado (0)</span>
+      <span><button class="absb" aria-pressed="true" tabindex="-1" style="pointer-events:none;height:28px;min-width:70px">Ausente</button> no cuenta ese día para nada</span>
+      <span><i class="yc"></i> <span class="tcShort">2 en un día o 5 en la semana = <i class="rc"></i> sin patio</span></span></span><span style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="offOpen">Día sin clase…</button><button class="btn dan" id="clearDay">Borrar día entero</button></span></div>
+  <div id="offForm" class="offform" hidden>
+    <b>Marcar este día como día sin clase</b>
+    <label>Motivo <select id="offWhy"><option>Fiesta</option><option>Excursión</option><option>Salida o actividad</option><option>Jornada sin clase</option></select></label>
+    <label><input type="checkbox" id="offAll"> En los 4 cursos (por ejemplo, un festivo)</label>
+    <div style="display:flex;gap:8px"><button class="btn pri" id="offSave">Marcar</button><button class="btn" id="offCancel">Cancelar</button></div>
+  </div>
+  <div id="offBox"></div>
+  <div class="scroll reg" id="rows"></div>
+</section>
+
+<style>
+.tro{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin:18px 0 28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.card h3{margin:0;padding:14px 16px 10px;font-size:24px;line-height:1.1;color:#fff;background:var(--tc,var(--pitch))}
+.card h3 small{display:block;font-family:Barlow;font-weight:500;font-size:14px;color:#ffffffd0;margin-top:2px}
+.card ol{list-style:none;margin:0;padding:8px 16px 14px}
+.card li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--line)}
+.card li:last-child{border:0}
+.card li b{font-family:"Barlow Condensed";font-size:19px}
+.card li.first span{font-weight:700}
+.medal{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font-size:12px;font-weight:800;margin-right:8px;background:var(--soft)}
+.first .medal{background:var(--acc);color:#3a2c00}
+</style>
+<section id="v-tro" hidden>
+  <div class="bar">
+    <h2>Trofeos individuales</h2>
+    <label>Periodo <select id="period2"></select></label>
+  </div>
+  <div class="tro" id="trophies"></div>
+  <div class="bar"><h2>Palmarés</h2><span class="note" style="margin:0">Campeones de cada mes terminado</span></div>
+  <div id="palmares" style="margin-bottom:28px"></div>
+</section>
+<section id="v-pan" hidden>
+  <div class="panbar">
+    <h2 id="panTitle">Liga</h2>
+    <span class="seg2"><button data-pv="all" aria-pressed="true">General</button><button data-pv="month" aria-pressed="false">Este mes</button></span>
+    <button class="btn" id="panIni" aria-pressed="false">Ver iniciales</button>
+    <button class="btn" id="panFull">Pantalla completa</button>
+    <button class="btn pri" id="panExit">Salir</button>
+  </div>
+  <div class="olymp" id="olymp"></div>
+  <div class="lvls" id="lvlsP"></div>
+  <div class="scroll" id="tableP"></div>
+</section>
+
+<style>
+.aj{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin:18px 0 28px;align-items:start}
+.ajcol{display:flex;flex-direction:column;gap:16px;min-width:0}
+.aj .card{padding:16px}
+.aj h3{margin:0 0 10px;font-size:24px}
+.fld3{display:grid;grid-template-columns:minmax(0,1fr) 76px 76px;gap:8px;align-items:center;margin-bottom:8px}
+.fld3.hd{font-size:13px;color:var(--mut);margin-bottom:2px}
+.cat{border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.cat .nm2{flex:1 1 200px}.cat label{font-size:14px;color:var(--mut);display:flex;gap:6px;align-items:center}
+.cat input[type=number]{width:70px}.cat select{min-height:44px;font-size:15px}.cat .rm{width:44px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:transparent}
+.fld{display:grid;grid-template-columns:minmax(0,1fr) 90px;gap:8px;align-items:center;margin-bottom:8px}
+.st{display:flex;gap:6px;align-items:center;margin-bottom:6px}
+.st input{flex:1}
+.st .mvb{width:34px;height:21px;min-height:0}.mvg{display:flex;flex-direction:column;gap:2px;flex:none}.mvb{width:34px;height:21px;min-height:0;min-width:0;padding:0;border-radius:6px;border:1px solid var(--line);background:transparent;font-size:11px;line-height:1;color:var(--ink)}.mvb:disabled{opacity:.3}
+#bulkBox{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}#bulkBox summary{cursor:pointer;font-weight:700;min-height:32px}
+#bulkStu{width:100%;min-height:180px;font:inherit;font-size:16px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin:8px 0;resize:vertical}
+.st button{width:44px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:transparent}
+</style>
+<section id="v-aj" hidden>
+  <div class="aj">
+   <div class="ajcol">
+    <div class="card">
+      <h3>Idioma</h3>
+      <div class="seg" role="group" aria-label="Idioma" style="margin-bottom:8px"><button class="btn" data-lang="es" aria-pressed="true">Castellano</button><button class="btn" data-lang="ca" aria-pressed="false">Català</button></div>
+      <p class="note" style="margin:0 0 4px">Cada profe elige el idioma en su dispositivo. Los nombres, las notas y los premios que hayáis escrito no se traducen.</p>
+    </div>
+    <div class="card"><div id="fbAcc"></div></div>
+    <div class="card">
+      <h3>Alumnos de <span id="clsName">6º</span> (<span id="nStu">0</span>)</h3>
+      <div id="stuList"></div>
+      <div class="st" style="margin-top:10px"><input type="text" id="newStu" placeholder="Nombre del alumno nuevo" aria-label="Nombre del alumno nuevo"><button class="btn pri" id="addStu" style="width:auto">Añadir</button></div>
+      <details id="bulkBox"><summary>Añadir varios alumnos de golpe</summary>
+        <p class="note" style="margin:6px 0 0">Pega o escribe un nombre por línea, en el orden en que quieres que salgan (por ejemplo, copiando la lista de clase). Se añadirán al final de la lista, en ese mismo orden.</p>
+        <textarea id="bulkStu" placeholder="Ana García&#10;Bruno López&#10;Carla Martín" aria-label="Lista de alumnos, uno por línea"></textarea>
+        <button class="btn pri" id="bulkAdd">Añadir todos</button>
+      </details>
+      <p class="note">Usa las flechas ▲▼ para cambiar el orden de un alumno en la lista.</p>
+    </div>
+    <div class="card">
+      <h3>Trimestres</h3>
+      <p class="note" style="margin:0 0 10px">Iguales para todos los cursos. Pon las fechas de tu calendario escolar.</p>
+      <div id="triList"></div>
+      <button class="btn pri" id="saveTri">Guardar trimestres</button>
+      <p class="note" id="triMsg"></p>
+    </div>
+   </div>
+   <div class="ajcol">
+    <div class="card">
+      <h3>Qué se puntúa en <span id="clsName2">6º</span></h3>
+      <p class="note" style="margin:0 0 10px">Los puntos vienen puestos de serie, pero cada profe puede cambiarlos como quiera: subir o bajar los puntos, elegir qué día cuenta, quitar categorías o añadir otras. Al acabar, pulsa «Guardar ajustes».</p>
+      <div id="cats"></div>
+      <button class="btn" id="addCat" style="margin-bottom:12px">+ Añadir categoría</button>
+      <div class="fld3"><span>Extra (máx. 1 al día)</span><input type="number" id="p-x" aria-label="Extra suma"><input type="number" id="n-x" aria-label="Extra resta" placeholder="0"></div>
+      <p class="note" style="margin:-4px 0 8px">Si «Extra resta» es 0, el extra solo suma.</p>
+      <div class="fld3"><span>Falta de respeto (cada una)</span><span></span><input type="number" id="p-f" aria-label="Falta de respeto resta"></div>
+      <h3 style="margin-top:16px"><i class="yc"></i> Tarjetas amarillas</h3>
+      <div class="fld3"><span>Amarillas en un mismo día</span><span></span><input type="number" id="t-day" min="0" aria-label="Amarillas en un mismo día para el castigo"></div>
+      <div class="fld3"><span>Amarillas en una semana</span><span></span><input type="number" id="t-wk" min="0" aria-label="Amarillas en una semana para el castigo"></div>
+      <div class="fld" style="grid-template-columns:minmax(0,1fr) 200px"><label for="t-pen">Castigo</label><input type="text" id="t-pen" placeholder="Sin patio"></div>
+      <p class="note" style="margin:-4px 0 8px">El castigo sale en Registrar día, en las clasificaciones y en la ficha de cada alumno cuando un alumno llega a ese número de amarillas. Pon 0 en un límite para no usarlo.</p>
+      <p class="note" style="margin:0 0 10px">«Just.» añade un botón de justificado, que no suma ni resta. Si quitas una categoría, sus puntos dejan de contar.</p>
+      <button class="btn pri" id="saveCfg">Guardar ajustes</button>
+    </div>
+    <div class="card">
+      <h3>Días festivos y vacaciones</h3>
+      <p class="note" style="margin:0 0 10px">Para los 4 cursos. Esos días no cuentan para nadie y no se pueden registrar.</p>
+      <div id="festList"></div>
+      <div class="festadd">
+        <label>Desde <input type="date" id="fFrom"></label>
+        <label>Hasta <input type="date" id="fTo"> <small>(solo si son varios días)</small></label>
+        <label>Motivo <input type="text" id="fWhy" placeholder="Ej.: Vacaciones de Navidad"></label>
+        <button class="btn pri" id="fAdd">Añadir festivo</button>
+      </div>
+    </div>
+   </div>
+   <div class="ajcol">
+    <div class="card">
+      <h3>Objetivo semanal</h3>
+      <div class="fld3"><span>Puntos a la semana</span><span></span><input type="number" id="w-obj" min="0" aria-label="Objetivo semanal" placeholder="—"></div>
+      <div class="fld" style="grid-template-columns:minmax(0,1fr) 200px"><label for="w-prize">Premio</label><input type="text" id="w-prize"></div>
+      <p class="note" style="margin:-4px 0 8px">Déjalo en blanco para no usarlo. Quien llegue a los puntos una semana tiene el premio la semana siguiente. Si un alumno falta algún día, o hay fiesta, su objetivo se ajusta a los días que ha tenido clase.</p>
+      <h3 style="margin-top:16px">Objetivo del mes en <span id="clsName3">6º</span></h3>
+      <div class="fld3 hd"><span>Puntos para…</span><span></span><span></span></div>
+      <div class="fld3"><span>🥉 Bronce</span><span></span><input type="number" id="o-0" min="0" placeholder="—" aria-label="Puntos para Bronce"></div>
+      <div class="fld3"><span>🥈 Plata</span><span></span><input type="number" id="o-1" min="0" placeholder="—" aria-label="Puntos para Plata"></div>
+      <div class="fld3"><span>🥇 Oro</span><span></span><input type="number" id="o-2" min="0" placeholder="—" aria-label="Puntos para Oro"></div>
+      <div class="fld3"><span>🏆 Objetivo cumplido</span><span></span><input type="number" id="o-3" min="0" placeholder="—" aria-label="Puntos para Objetivo cumplido"></div>
+      <div class="fld" style="grid-template-columns:minmax(0,1fr) 200px"><label for="z-mes">Premio</label><input type="text" id="z-mes"></div>
+      <p class="note" style="margin:-4px 0 8px">Déjalo todo en blanco para no usar el objetivo del mes: desaparecen las medallas y la columna «Objetivo del mes». El premio es para quien llegue a 🏆.</p>
+      <h3 style="margin-top:16px">Premios por clasificación</h3>
+      <div class="seg" role="group" aria-label="Premios por clasificación" style="margin-bottom:8px"><button class="btn" id="yesPrem" aria-pressed="true">Con premios</button><button class="btn" id="noPrem" aria-pressed="false">Sin premios</button></div>
+      <div id="premF">
+      <div class="fld prz"><label for="z-ch">🟢 Champions (1.º–4.º, al acabar el trimestre)</label><input type="text" id="z-ch"></div>
+      <div class="fld prz"><label for="z-eu">🔵 Europa (5.º–6.º)</label><input type="text" id="z-eu"></div>
+      <div class="fld prz"><label for="z-co">🟠 Conference (7.º)</label><input type="text" id="z-co"></div>
+      <p class="note" style="margin:-4px 0 8px">Salen en la leyenda, en la clasificación del mes y en la Pantalla de clase. Déjalo en blanco si no quieres premio en esa zona.</p>
+      </div>
+      <p class="note" id="noPremTxt" style="margin:-4px 0 8px" hidden>Este curso no tiene premios por clasificación (Champions, Europa, Conference). Pulsa «Con premios» para activarlos.</p>
+      <button class="btn pri" data-savecfg>Guardar ajustes</button>
+    </div>
+    <div class="card">
+      <h3>Datos de prueba</h3>
+      <p class="note" style="margin:0 0 10px">Crea 23 alumnos inventados en cada clase vacía, sin ningún punto marcado, para probar la liga. Si ya había puntos de prueba, los borra.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" id="loadTest">Cargar alumnos de prueba</button><button class="btn dan" id="clearTest">Borrar datos de prueba</button></div>
+      <p class="note" id="testMsg"></p>
+      <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+      <button class="btn dan" id="resetSeason">Reiniciar temporada de esta clase (borra todos los días)</button>
+    </div>
+    <div class="card">
+      <h3>Copia de seguridad</h3>
+      <p class="note" style="margin:0 0 10px">Guarda los alumnos, días registrados y ajustes de los 4 cursos, los trimestres y los festivos. Pulsa «Preparar copia», luego «Copiar» y pégala en un documento o un correo. Hazlo de vez en cuando, por ejemplo al acabar cada mes.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" id="bkMake">Preparar copia</button><button class="btn" id="bkCopy" hidden>Copiar</button></div>
+      <textarea id="bkOut" readonly hidden aria-label="Copia de seguridad" style="width:100%;min-height:90px;margin-top:8px;font:12px/1.3 monospace;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px"></textarea>
+      <details style="margin-top:10px"><summary style="cursor:pointer;font-weight:700;min-height:32px">Restaurar una copia</summary>
+        <p class="note" style="margin:6px 0">Pega aquí una copia o elige el archivo. Se sustituyen todos los datos actuales de los 4 cursos.</p>
+        <textarea id="bkIn" aria-label="Pegar copia de seguridad" style="width:100%;min-height:90px;font:12px/1.3 monospace;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px"></textarea>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px"><input type="file" id="bkFile" accept=".json,.txt,text/plain,application/json"><button class="btn dan" id="bkRestore">Restaurar</button></div>
+        <p class="note" id="bkMsg"></p>
+      </details>
+    </div>
+   </div>
+  </div>
+</section>
+</main>
+
+<style>
+#ficha{position:fixed;inset:0;background:#0009;display:none;place-items:center;padding:16px;z-index:8}
+#ficha.open{display:grid}
+#ficha>div{background:var(--card);border-radius:18px;padding:20px;max-width:560px;width:100%;max-height:90vh;overflow:auto}
+.fhd{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}.fhd h3{margin:0;font-size:30px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:12px 0}
+.fbox{background:var(--soft);border-radius:12px;padding:10px}.fbox b{display:block;font:800 26px/1 "Barlow Condensed"}.fbox span{font-size:13px;color:var(--mut)}
+.flist{font-size:14px;margin:6px 0 0;padding-left:18px}
+td.nm[data-stu]{cursor:pointer}td.nm[data-stu]:hover{text-decoration:underline}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;z-index:10;display:none}
+#toast.on{display:block}
+.palm{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.pm{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.pm h3{margin:0;padding:10px 14px;background:var(--pitch);color:#fff;font-size:22px;text-transform:capitalize}
+.pm ul{list-style:none;margin:0;padding:8px 14px 12px}.pm li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--line);font-size:15px}.pm li:last-child{border:0}
+.pm li span:first-child{color:var(--mut)}.pm li b{text-align:right}
+.panbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:16px 0}
+.panbar h2{margin:0 auto 0 0;font-size:clamp(30px,4vw,44px);color:var(--pitch)}
+.seg2{display:inline-flex;border:2px solid var(--line);border-radius:12px;overflow:hidden}.seg2 button{min-height:44px;padding:0 16px;border:0;background:var(--card);font-weight:700}.seg2 button[aria-pressed=true]{background:var(--pitch);color:#fff}
+#panIni[aria-pressed=true]{background:var(--pitch);color:#fff}
+.olymp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:end;max-width:820px;margin:8px auto 22px}
+.olymp:empty{display:none}
+.oc{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
+.oc .who2{font:800 clamp(18px,2.6vw,28px)/1.1 "Barlow Condensed";margin-bottom:4px;overflow-wrap:anywhere}
+.oc .pp{font:700 16px/1 Barlow;color:var(--mut);margin-bottom:8px}
+.stp{width:100%;border-radius:12px 12px 0 0;display:grid;place-items:start center;padding-top:10px;font:800 clamp(34px,5vw,56px)/1 "Barlow Condensed";color:#fff;text-shadow:0 2px 0 #0003;box-shadow:inset 0 -6px 0 #0002}
+.stp .md{font-size:clamp(40px,5vw,60px);line-height:1;filter:drop-shadow(0 4px 6px #0004);text-shadow:none;margin-top:10px}
+.stp .nn{font-size:clamp(22px,3vw,32px);margin-top:4px}
+.stp{display:flex!important;flex-direction:column;align-items:center;padding-top:0!important;position:relative;overflow:visible}
+.o1 .md{font-size:clamp(52px,7vw,80px);animation:shine 2.4s ease-in-out infinite}
+@keyframes shine{0%,100%{transform:scale(1) rotate(-4deg)}50%{transform:scale(1.08) rotate(4deg)}}
+.crown{font-size:clamp(34px,4.5vw,52px);line-height:1;margin-bottom:4px;animation:shine 2.4s ease-in-out infinite}
+.o1{position:relative}.o1::before{content:"";position:absolute;inset:-30px -10px 40px;background:radial-gradient(circle at 50% 35%,#ffd23f55,transparent 65%);z-index:-1;border-radius:50%}
+.olymp{position:relative;z-index:0;padding-top:30px}
+.o1 .stp{height:185px;background:linear-gradient(#f7cf3a,#d4a106)}.o2 .stp{height:140px;background:linear-gradient(#cfd6dd,#9aa5b0)}.o3 .stp{height:115px;background:linear-gradient(#dc9356,#b06326)}
+body.pan header,body.pan #status,body.pan #sample,body.pan #v-zones{display:none!important}
+body.pan .wrap{max-width:1500px}
+body.pan #tableP table{font-size:20px}body.pan #tableP td{padding:12px 10px}body.pan #tableP td.pts{font-size:30px}body.pan #tableP td.pos{font-size:26px}body.pan #tableP th{font-size:15px}
+#help{position:fixed;inset:0;background:#0009;display:none;place-items:center;padding:16px;z-index:9}#help.open{display:grid}#help>div{background:var(--card);color:var(--ink);border-radius:16px;padding:18px 20px;max-width:640px;width:100%;max-height:90vh;overflow:auto}.helphd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}.helphd h3{margin:0;font-size:26px}#help details{border-top:1px solid var(--line);padding:8px 0}#help summary{cursor:pointer;font-weight:700;font-size:17px;min-height:32px;display:flex;align-items:center}#help ul{margin:6px 0 4px;padding-left:20px}#help li{margin:4px 0;line-height:1.4}
+#dlg{position:fixed;inset:0;background:#0009;display:none;place-items:center;padding:16px;z-index:9}
+#dlg.open{display:grid}
+#dlg>div{background:var(--card);border-radius:16px;padding:20px;max-width:420px;width:100%}
+#dlg h3{margin:0 0 6px;font-size:24px}
+#dlg .acts{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+</style>
+<div id="ficha" role="dialog" aria-modal="true" aria-labelledby="fT"><div><div class="fhd"><h3 id="fT"></h3><button class="btn" id="fClose">Cerrar</button></div><div id="fBody"></div></div></div>
+<div id="toast" role="status"></div>
+<div id="wpk" role="dialog" aria-modal="true" aria-labelledby="wpkT"><div><h3 id="wpkT"></h3><p class="note" id="wpkD" style="margin:0 0 8px"></p><div id="wpkL"></div><div style="display:flex;justify-content:flex-end;margin-top:14px"><button class="btn pri" id="wpkOk">Hecho</button></div></div></div>
+<div id="help" role="dialog" aria-modal="true" aria-labelledby="helpT"><div>
+  <div class="helphd"><h3 id="helpT">¿Cómo funciona?</h3><button class="btn" id="helpX">Cerrar</button></div>
+  <div class="helpb" data-noi18n data-hl="es">
+    <details open><summary>1. Primeros pasos</summary><ul>
+      <li>Arriba eliges el curso: <b>3º, 4º, 5º o 6º</b>. Cada curso tiene sus alumnos y sus ajustes.</li>
+      <li>En <b>Ajustes → Alumnos</b> añade la lista de clase. Con «Añadir varios alumnos de golpe» puedes pegarla entera, un nombre por línea.</li>
+      <li>Revisa en <b>Ajustes</b> qué se puntúa, los objetivos y los premios. Vienen puestos de serie, pero puedes cambiarlos. Pulsa <b>Guardar ajustes</b>.</li>
+      <li>La liga recuerda el último curso y el idioma de cada persona.</li></ul></details>
+    <details><summary>2. Cambiar la puntuación</summary><ul>
+      <li>En <b>Ajustes → Qué se puntúa</b> cada profe adapta la liga a su clase. Los puntos vienen puestos de serie, pero se pueden cambiar todos.</li>
+      <li>En cada categoría eliges cuánto <b>suma</b> el sí y cuánto <b>resta</b> el no, y <b>cuándo</b> cuenta (todos los días o solo un día de la semana).</li>
+      <li>Puedes <b>cambiar el nombre</b> de una categoría, quitarla con <b>✕</b> o añadir otra con <b>+ Añadir categoría</b>. Marca <b>Just.</b> si quieres el botón de justificado.</li>
+      <li>También puedes cambiar cuánto suma el <b>extra</b>, cuánto resta cada <b>falta de respeto</b>, el límite de <b>amarillas</b> y el <b>castigo</b>.</li>
+      <li>Al acabar, pulsa <b>Guardar ajustes</b>. Los cambios solo afectan a tu curso.</li></ul></details>
+    <details><summary>3. Registrar el día</summary><ul>
+      <li>En <b>Registrar día</b> eliges el día de la semana y marcas cada categoría con <b>+</b> (sí) o <b>−</b> (no). <b>J</b> es justificado: no suma ni resta.</li>
+      <li><b>Ausente</b>: ese día no cuenta para el alumno. No suma ni resta, y su objetivo de la semana y del mes se rebaja solo, para que no salga perjudicado por faltar.</li>
+      <li><b>Todos Sí</b> marca a toda la clase de golpe en esa categoría.</li>
+      <li><b>Día sin clase…</b> para fiestas, excursiones o salidas: ese día no cuenta para nadie y los objetivos de todos se rebajan solos. Los festivos de Ajustes funcionan igual.</li></ul></details>
+    <details><summary>4. Toda la semana</summary><ul>
+      <li>Ves los cinco días en una tabla. Toca una casilla para cambiarla: vacío → Sí → No → J → vacío.</li>
+      <li>En las columnas del final (<b>Extras, Faltas de respeto y 🟨</b>) toca el número o el <b>+</b> y elige el día.</li></ul></details>
+    <details><summary>5. Faltas de respeto, amarillas y castigo</summary><ul>
+      <li>Cada <b>falta de respeto</b> resta puntos. Las <b>amarillas</b> no restan, pero si un alumno llega al límite (por defecto, 2 en un día o 5 en una semana) tiene el <b>castigo</b> que elijas en Ajustes.</li>
+      <li>Cuando le falta una amarilla para el castigo, sale un aviso «⚠ a 1».</li>
+      <li>Con el botón 📝 puedes escribir qué ha pasado. La nota sale en la ficha del alumno.</li></ul></details>
+    <details><summary>6. Objetivos y premios</summary><ul>
+      <li><b>Objetivo semanal</b>: quien llega a los puntos tiene el premio la semana siguiente.</li>
+      <li><b>Objetivo del mes</b>: Bronce, Plata, Oro y 🏆 Objetivo cumplido. Si un alumno falta días o hay fiestas, el objetivo se ajusta solo.</li>
+      <li><b>Premios por clasificación</b>: para los primeros de la clasificación al acabar el trimestre.</li>
+      <li>Deja un objetivo o un premio en blanco si no lo quieres usar.</li></ul></details>
+    <details><summary>7. Clasificaciones, trofeos y evolución</summary><ul>
+      <li><b>Clasificación general</b> y <b>del mes</b>: toca un nombre para ver la ficha del alumno.</li>
+      <li><b>Trofeos</b>: Pichichi de cada categoría, Juego Limpio, Esfuerzo y Líder.</li>
+      <li><b>Evolución</b>: cómo va cada alumno por meses y trimestres, para tutorías y familias.</li>
+      <li><b>Pantalla de clase</b>: la clasificación en grande para proyectar.</li></ul></details>
+    <details><summary>8. Cómo leer la clasificación</summary><ul>
+      <li><b>Colores</b>: del 1.º al 4.º, Champions (verde); 5.º y 6.º, Europa (azul); 7.º, Conference (naranja). Si hay 10 alumnos o más, los 3 últimos están en Descenso (rojo).</li>
+      <li><b>▲2 / ▼3</b>: cuántos puestos ha subido o bajado el alumno respecto a como estaba antes del último día registrado. Si no sale flecha, sigue en el mismo puesto.</li>
+      <li><b>Últimos 5</b>: los cinco últimos días que el alumno ha tenido clase. ✓ verde: ese día sumó puntos. – gris: se quedó en 0. ✕ rojo: ese día restó. El de la rayita debajo es el más reciente. Los días ausente no cuentan.</li>
+      <li><b>PJ</b>: días registrados, sin contar los días ausente.</li>
+      <li>En las categorías, el número grande son los Sí y el <b>−2</b> pequeño, las veces que ha tenido No.</li>
+      <li>La leyenda completa está debajo de la clasificación.</li></ul></details>
+    <details><summary>9. Idioma</summary><ul>
+      <li>En <b>Ajustes → Idioma</b> eliges castellano o catalán. Cada profe tiene el suyo.</li></ul></details>
+    <details><summary>10. Pantalla de clase</summary><ul>
+      <li>El botón <b>Pantalla de clase</b> está arriba, al lado del título. Sirve para proyectar la liga en la pizarra digital.</li>
+      <li>Enseña la liga del curso que tengas elegido arriba (3º, 4º, 5º o 6º).</li>
+      <li>Arriba sale un <b>podio</b> con los tres primeros. Si hay empate, comparten el puesto.</li>
+      <li>Debajo está la <b>clasificación</b> con los colores de Champions, Europa y Conference, y la leyenda con los premios.</li>
+      <li>Con <b>General</b> ves la clasificación de toda la temporada. Con <b>Este mes</b> ves la del mes en curso, con las medallas y el objetivo del mes si lo usas.</li>
+      <li><b>Ver iniciales</b> cambia los nombres por sus iniciales, por si no quieres que se vean los nombres completos en la pantalla. Vuelve a pulsarlo para ver los nombres.</li>
+      <li><b>Pantalla completa</b> la pone a toda pantalla. <b>Salir</b> vuelve a la clasificación general.</li>
+      <li>Desde aquí no se puede cambiar nada: tocar un nombre no abre su ficha.</li></ul></details>
+    <details><summary>11. Copia de seguridad</summary><ul>
+      <li>En <b>Ajustes → Copia de seguridad</b> pulsa «Preparar copia» y «Copiar», y guárdala en un documento o un correo. Hazlo de vez en cuando, por ejemplo al acabar cada mes.</li>
+      <li>La copia lleva los alumnos, los días registrados y los ajustes de los 4 cursos, los trimestres y los festivos.</li>
+      <li>Con «Restaurar una copia» se vuelve a poner todo como estaba en la copia. Sustituye los datos actuales de los 4 cursos.</li></ul></details>
+  </div>
+  <div class="helpb" data-noi18n data-hl="ca" hidden>
+    <details open><summary>1. Primers passos</summary><ul>
+      <li>A dalt tries el curs: <b>3r, 4t, 5è o 6è</b>. Cada curs té els seus alumnes i la seva configuració.</li>
+      <li>A <b>Configuració → Alumnes</b> afegeix la llista de classe. Amb «Afegir diversos alumnes de cop» la pots enganxar sencera, un nom per línia.</li>
+      <li>Revisa a <b>Configuració</b> què es puntua, els objectius i els premis. Venen posats de sèrie, però els pots canviar. Prem <b>Desar la configuració</b>.</li>
+      <li>La lliga recorda l'últim curs i l'idioma de cada persona.</li></ul></details>
+    <details><summary>2. Canviar la puntuació</summary><ul>
+      <li>A <b>Configuració → Què es puntua</b> cada mestre adapta la lliga a la seva classe. Els punts venen posats de sèrie, però es poden canviar tots.</li>
+      <li>A cada categoria tries quant <b>suma</b> el sí i quant <b>resta</b> el no, i <b>quan</b> compta (cada dia o només un dia de la setmana).</li>
+      <li>Pots <b>canviar el nom</b> d'una categoria, treure-la amb <b>✕</b> o afegir-ne una altra amb <b>+ Afegir categoria</b>. Marca <b>Just.</b> si vols el botó de justificat.</li>
+      <li>També pots canviar quant suma l'<b>extra</b>, quant resta cada <b>falta de respecte</b>, el límit de <b>grogues</b> i el <b>càstig</b>.</li>
+      <li>En acabar, prem <b>Desar la configuració</b>. Els canvis només afecten el teu curs.</li></ul></details>
+    <details><summary>3. Registrar el dia</summary><ul>
+      <li>A <b>Registrar dia</b> tries el dia de la setmana i marques cada categoria amb <b>+</b> (sí) o <b>−</b> (no). <b>J</b> és justificat: no suma ni resta.</li>
+      <li><b>Absent</b>: aquell dia no compta per a l'alumne. No suma ni resta, i el seu objectiu de la setmana i del mes es rebaixa sol, perquè no surti perjudicat per faltar.</li>
+      <li><b>Tots Sí</b> marca tota la classe de cop en aquella categoria.</li>
+      <li><b>Dia sense classe…</b> per a festes, excursions o sortides: aquell dia no compta per a ningú i els objectius de tothom es rebaixen sols. Els festius de Configuració funcionen igual.</li></ul></details>
+    <details><summary>4. Tota la setmana</summary><ul>
+      <li>Veus els cinc dies en una taula. Toca una casella per canviar-la: buit → Sí → No → J → buit.</li>
+      <li>A les columnes del final (<b>Extres, Faltes de respecte i 🟨</b>) toca el número o el <b>+</b> i tria el dia.</li></ul></details>
+    <details><summary>5. Faltes de respecte, grogues i càstig</summary><ul>
+      <li>Cada <b>falta de respecte</b> resta punts. Les <b>grogues</b> no resten, però si un alumne arriba al límit (per defecte, 2 en un dia o 5 en una setmana) té el <b>càstig</b> que triïs a Configuració.</li>
+      <li>Quan li falta una groga per al càstig, surt un avís «⚠ a 1».</li>
+      <li>Amb el botó 📝 pots escriure què ha passat. La nota surt a la fitxa de l'alumne.</li></ul></details>
+    <details><summary>6. Objectius i premis</summary><ul>
+      <li><b>Objectiu setmanal</b>: qui arriba als punts té el premi la setmana següent.</li>
+      <li><b>Objectiu del mes</b>: Bronze, Plata, Or i 🏆 Objectiu assolit. Si un alumne falta dies o hi ha festes, l'objectiu s'ajusta sol.</li>
+      <li><b>Premis per classificació</b>: per als primers de la classificació en acabar el trimestre.</li>
+      <li>Deixa un objectiu o un premi en blanc si no el vols fer servir.</li></ul></details>
+    <details><summary>7. Classificacions, trofeus i evolució</summary><ul>
+      <li><b>Classificació general</b> i <b>del mes</b>: toca un nom per veure la fitxa de l'alumne.</li>
+      <li><b>Trofeus</b>: Pichichi de cada categoria, Joc Net, Esforç i Líder.</li>
+      <li><b>Evolució</b>: com va cada alumne per mesos i trimestres, per a tutories i famílies.</li>
+      <li><b>Pantalla de classe</b>: la classificació en gran per projectar.</li></ul></details>
+    <details><summary>8. Com llegir la classificació</summary><ul>
+      <li><b>Colors</b>: de l'1r al 4t, Champions (verd); 5è i 6è, Europa (blau); 7è, Conference (taronja). Si hi ha 10 alumnes o més, els 3 últims són a Descens (vermell).</li>
+      <li><b>▲2 / ▼3</b>: quants llocs ha pujat o baixat l'alumne respecte de com estava abans de l'últim dia registrat. Si no surt fletxa, continua al mateix lloc.</li>
+      <li><b>Últims 5</b>: els cinc últims dies que l'alumne ha tingut classe. ✓ verd: aquell dia va sumar punts. – gris: es va quedar a 0. ✕ vermell: aquell dia va restar. El de la ratlleta a sota és el més recent. Els dies absent no compten.</li>
+      <li><b>PJ</b>: dies registrats, sense comptar els dies absent.</li>
+      <li>A les categories, el número gran són els Sí i el <b>−2</b> petit, les vegades que ha tingut No.</li>
+      <li>La llegenda completa és a sota de la classificació.</li></ul></details>
+    <details><summary>9. Idioma</summary><ul>
+      <li>A <b>Configuració → Idioma</b> tries castellà o català. Cada mestre té el seu.</li></ul></details>
+    <details><summary>10. Pantalla de classe</summary><ul>
+      <li>El botó <b>Pantalla de classe</b> és a dalt, al costat del títol. Serveix per projectar la lliga a la pissarra digital.</li>
+      <li>Mostra la lliga del curs que tinguis triat a dalt (3r, 4t, 5è o 6è).</li>
+      <li>A dalt surt un <b>podi</b> amb els tres primers. Si hi ha empat, comparteixen el lloc.</li>
+      <li>A sota hi ha la <b>classificació</b> amb els colors de Champions, Europa i Conference, i la llegenda amb els premis.</li>
+      <li>Amb <b>General</b> veus la classificació de tota la temporada. Amb <b>Aquest mes</b> veus la del mes en curs, amb les medalles i l'objectiu del mes si el fas servir.</li>
+      <li><b>Veure inicials</b> canvia els noms per les inicials, per si no vols que es vegin els noms complets a la pantalla. Torna-hi a prémer per veure els noms.</li>
+      <li><b>Pantalla completa</b> la posa a tota pantalla. <b>Sortir</b> torna a la classificació general.</li>
+      <li>Des d'aquí no es pot canviar res: tocar un nom no obre la seva fitxa.</li></ul></details>
+    <details><summary>11. Còpia de seguretat</summary><ul>
+      <li>A <b>Configuració → Còpia de seguretat</b> prem «Preparar còpia» i «Copiar», i desa-la en un document o un correu. Fes-ho de tant en tant, per exemple en acabar cada mes.</li>
+      <li>La còpia porta els alumnes, els dies registrats i la configuració dels 4 cursos, els trimestres i els festius.</li>
+      <li>Amb «Restaurar una còpia» es torna a posar tot com estava a la còpia. Substitueix les dades actuals dels 4 cursos.</li></ul></details>
+  </div>
+</div></div>
+<div id="dlg" role="dialog" aria-modal="true"><div><h3 id="dlgT"></h3><p id="dlgD" style="margin:0;color:var(--mut)"></p><div class="acts"><button class="btn" id="dlgNo">Cancelar</button><button class="btn pri" id="dlgYes">Confirmar</button></div></div></div>
+
+<script src="shim.js"></script>
+<script src="app.js"></script>
+<script type="module" src="fb.js"></script>
+
+</body>
+</html>

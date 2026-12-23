@@ -1,0 +1,74 @@
+rules_version = '2';
+
+// Reglas de seguridad de la Liga de primaria.
+// ANTES DE PUBLICAR: cambia tu.correo@pm.csfa.es por tu correo, en minúsculas (línea marcada con <<<).
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function correo() { return request.auth.token.email.lower(); }
+
+    // Sesión iniciada con Google, correo verificado y del dominio del cole
+    function dentro() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && correo().matches('.*@pm[.]csfa[.]es');
+    }
+
+    function esAdmin() {
+      return dentro() && correo() == 'tu.correo@pm.csfa.es';   // <<< tu correo
+    }
+
+    // Admin o profe incluido en la lista que gestiona el admin desde la app
+    function esProfe() {
+      return dentro() && (esAdmin() || (
+        exists(/databases/$(database)/documents/config/acceso) &&
+        correo() in get(/databases/$(database)/documents/config/acceso).data.profes));
+    }
+
+    function grupoOk(g) { return g in ['c3', 'c4', 'c5', 'c6']; }
+
+    // Lista de profes con acceso: solo la cambia el admin
+    match /config/acceso {
+      allow read: if esProfe();
+      allow create, update: if esAdmin()
+        && request.resource.data.keys().hasOnly(['profes'])
+        && request.resource.data.profes is list
+        && request.resource.data.profes.size() <= 50;
+      allow delete: if false;
+    }
+
+    // Alumnos de cada curso (3º, 4º, 5º, 6º)
+    match /clases/{g}/alumnos/{id} {
+      allow read: if esProfe() && grupoOk(g);
+      allow create, update: if esProfe() && grupoOk(g) && id.matches('[A-Za-z0-9_-]{1,40}')
+        && request.resource.data.name is string && request.resource.data.name.size() <= 60;
+      allow delete: if esProfe() && grupoOk(g);
+    }
+
+    // Días registrados (un documento por día, con fecha AAAA-MM-DD)
+    match /clases/{g}/dias/{dia} {
+      allow read: if esProfe() && grupoOk(g);
+      allow create, update: if esProfe() && grupoOk(g) && dia.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}')
+        && request.resource.data.keys().hasOnly(['m', 'p', 'off']);
+      allow delete: if esProfe() && grupoOk(g);
+    }
+
+    // Ajustes de cada curso y ajustes generales (trimestres y festivos)
+    match /ajustes/{d} {
+      allow read: if esProfe() && d in ['c3', 'c4', 'c5', 'c6', 'general'];
+      allow write: if esProfe() && d in ['c3', 'c4', 'c5', 'c6', 'general'];
+    }
+
+    // Idioma y último curso de cada profe: solo lo ve y lo cambia esa persona
+    match /data/users/{uid}/prefs {
+      allow read: if dentro() && request.auth.uid == uid;
+      allow create, update: if dentro() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['lang', 'clase']);
+    }
+
+    // Todo lo demás, cerrado
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
