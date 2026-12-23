@@ -1,6 +1,6 @@
 // Datos del proyecto de Firebase (no son secretos: la seguridad la ponen las reglas de Firestore).
 export const firebaseConfig = {
-  apiKey: "AIzaSyDc•••••••••••••••••••••••••••••••",
+  apiKey: ""AIzaSyDczpyduHe2zLVuJ1wO2Y-YH5W6pMfgXx4"",
   authDomain: "la-liga-de-ep.firebaseapp.com",
   projectId: "la-liga-de-ep",
   storageBucket: "la-liga-de-ep.firebasestorage.app",
