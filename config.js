@@ -1,18 +1,15 @@
-// 1) Pega aquí los datos de tu proyecto de Firebase
-//    (Firebase → Configuración del proyecto → Tus apps → App web → "firebaseConfig").
-//    Estos datos NO son secretos: la seguridad la ponen las reglas de Firestore.
+// Datos del proyecto de Firebase (no son secretos: la seguridad la ponen las reglas de Firestore).
 export const firebaseConfig = {
-  apiKey: "PEGA_AQUI",
-  authDomain: "PEGA_AQUI.firebaseapp.com",
-  projectId: "PEGA_AQUI",
-  storageBucket: "PEGA_AQUI.appspot.com",
-  messagingSenderId: "PEGA_AQUI",
-  appId: "PEGA_AQUI"
+  apiKey: "AIzaSyDc•••••••••••••••••••••••••••••••",
+  authDomain: "la-liga-de-ep.firebaseapp.com",
+  projectId: "la-liga-de-ep",
+  storageBucket: "la-liga-de-ep.firebasestorage.app",
+  messagingSenderId: "501196710806",
+  appId: "1:501196710806:web:b739754d66d82ec01c33b7"
 };
 
-// 2) Tu correo (administración: es quien da y quita acceso a otros profes).
-//    Escríbelo en minúsculas y que sea el mismo que en firestore.rules.
-export const ADMIN_EMAIL = "tu.correo@pm.csfa.es";
+// Tu correo (administración: es quien da y quita acceso a otros profes).
+export const ADMIN_EMAIL = "miquel.angel.ferragut@pm.csfa.es";
 
-// 3) Solo pueden entrar cuentas de este dominio.
+// Solo pueden entrar cuentas de este dominio.
 export const DOMINIO = "pm.csfa.es";
